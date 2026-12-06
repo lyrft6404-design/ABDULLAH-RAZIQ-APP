@@ -20,6 +20,11 @@ jobs:
         with:
           channel: stable
 
+      - name: Create Android project files
+        run: |
+          flutter create --platforms=android --project-name abdullah_raziq_app --org com.abdullahraziq /tmp/abdullah_scaffold
+          cp -r /tmp/abdullah_scaffold/android .
+
       - name: Get dependencies
         run: flutter pub get
 
@@ -31,4 +36,3 @@ jobs:
         with:
           name: ABDULLAH-RAZIQ-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          
